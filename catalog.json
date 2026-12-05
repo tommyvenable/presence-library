@@ -1,0 +1,55 @@
+{
+  "title": "Presence Library",
+  "tagline": "Spoken books, free to listen to and keep.",
+  "collections": [
+    {
+      "id": "contemplations",
+      "title": "Contemplations",
+      "description": "Short pieces for listening slowly. Each one points back to the open awareness that was never lost.",
+      "items": [
+        {
+          "id": "the-long-forgetting-and-the-short-return",
+          "title": "The Long Forgetting and the Short Return",
+          "summary": "From the effortless being we began as, through the slow building of a someone at the center, to the short return of simply noticing.",
+          "audio": "audio/the-long-forgetting-and-the-short-return.mp3",
+          "duration": 426
+        },
+        {
+          "id": "before-the-story",
+          "title": "Before the Story",
+          "summary": "Something was already here before the word \"I.\" It still is.",
+          "audio": null,
+          "duration": null
+        },
+        {
+          "id": "the-invitation",
+          "title": "The Invitation",
+          "summary": "How a someone took shape, and a small practice of stepping back out, many times a day.",
+          "audio": null,
+          "duration": null
+        },
+        {
+          "id": "what-was-never-lost",
+          "title": "What Was Never Lost",
+          "summary": "Don't add anything, and don't wander off. The sky was never touched by the weather.",
+          "audio": null,
+          "duration": null
+        }
+      ]
+    },
+    {
+      "id": "the-number-of-kisses",
+      "title": "The Number of Kisses",
+      "description": "A book about how few mornings, kisses and sunsets a life really holds, and how closely we could look at each one.",
+      "items": [
+        {
+          "id": "number-of-kisses-chapter-one",
+          "title": "Chapter One",
+          "summary": "Listen. A kitchen, a first warm morning, and the counting that makes each one precious.",
+          "audio": "audio/number-of-kisses-chapter-one.mp3",
+          "duration": 908
+        }
+      ]
+    }
+  ]
+}
