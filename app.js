@@ -24,7 +24,7 @@
   }
 
   function render(data) {
-    if (data.title) document.title = data.title + " · Spoken books";
+    if (data.title) document.title = data.title + " · The One Who Is Looking";
     if (data.tagline) $("tagline").textContent = data.tagline;
     var root = $("collections");
     data.collections.forEach(function (col) {

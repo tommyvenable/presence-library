@@ -1,106 +1,16 @@
 {
   "title": "Presence Library",
-  "tagline": "Spoken books, free to listen to and keep.",
+  "tagline": "The One Who Is Looking — free to listen to and keep.",
   "collections": [
-    {
-      "id": "contemplations",
-      "title": "Contemplations",
-      "description": "Short pieces for listening slowly. Each one points back to the open awareness that was never lost.",
-      "items": [
-        {
-          "id": "the-long-forgetting-and-the-short-return",
-          "title": "The Long Forgetting and the Short Return",
-          "summary": "From the effortless being we began as, through the slow building of a someone at the center, to the short return of simply noticing.",
-          "audio": "audio/the-long-forgetting-and-the-short-return.mp3",
-          "duration": 426
-        },
-        {
-          "id": "before-the-story",
-          "title": "Before the Story",
-          "summary": "Something was already here before the word \"I.\" It still is.",
-          "audio": null,
-          "duration": null
-        },
-        {
-          "id": "the-invitation",
-          "title": "The Invitation",
-          "summary": "How a someone took shape, and a small practice of stepping back out, many times a day.",
-          "audio": null,
-          "duration": null
-        },
-        {
-          "id": "what-was-never-lost",
-          "title": "What Was Never Lost",
-          "summary": "Don't add anything, and don't wander off. The sky was never touched by the weather.",
-          "audio": null,
-          "duration": null
-        }
-      ]
-    },
-    {
-      "id": "the-number-of-kisses",
-      "title": "The Number of Kisses",
-      "description": "A book about how few mornings, kisses and sunsets a life really holds, and how closely we could look at each one.",
-      "items": [
-        {
-          "id": "number-of-kisses-chapter-one",
-          "title": "Chapter One",
-          "summary": "Listen. A kitchen, a first warm morning, and the counting that makes each one precious.",
-          "audio": "audio/number-of-kisses-chapter-one.mp3",
-          "duration": 908
-        }
-      ]
-    },
     {
       "id": "the-one-who-is-looking",
       "title": "The One Who Is Looking",
-      "description": "A book in three movements about finding the awareness you never lost.",
+      "description": "A book in three movements about finding the awareness that was already here.",
       "pdf": {
         "href": "books/the-one-who-is-looking/the-one-who-is-looking-print-interior.pdf",
         "label": "Print interior (PDF, 6x9, 76 pages)"
       },
       "groups": [
-        {
-          "id": "kisses-versions",
-          "title": "Chapter One: The Number of Kisses, narration versions",
-          "items": [
-            {
-              "id": "kisses-v1",
-              "title": "v1 — Original",
-              "summary": "The first narration of the chapter.",
-              "audio": "books/the-one-who-is-looking/audio/kisses/chapter-one-v1.mp3",
-              "duration": 718
-            },
-            {
-              "id": "kisses-v2",
-              "title": "v2 — Revised scenes, longer pauses",
-              "summary": "Revised scenes, with longer pauses between them.",
-              "audio": "books/the-one-who-is-looking/audio/kisses/chapter-one-v2.mp3",
-              "duration": 639
-            },
-            {
-              "id": "kisses-v3",
-              "title": "v3 — 2.2-second scene pauses",
-              "summary": "Scene changes marked by 2.2-second pauses.",
-              "audio": "books/the-one-who-is-looking/audio/kisses/chapter-one-v3.mp3",
-              "duration": 899
-            },
-            {
-              "id": "kisses-v4",
-              "title": "v4 — Revised text",
-              "summary": "Narration of the revised chapter text.",
-              "audio": "books/the-one-who-is-looking/audio/kisses/chapter-one-v4.mp3",
-              "duration": 905
-            },
-            {
-              "id": "kisses-v5",
-              "title": "v5 — Expressive delivery",
-              "summary": "The same revised text, read more expressively.",
-              "audio": "books/the-one-who-is-looking/audio/kisses/chapter-one-v5.mp3",
-              "duration": 908
-            }
-          ]
-        },
         {
           "id": "full-narration",
           "title": "Full narration",
