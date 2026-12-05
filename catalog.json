@@ -24,9 +24,9 @@
             },
             {
               "id": "part-1",
-              "title": "Part 1: Title, Preface & Chapter 1",
-              "audio": "books/the-one-who-is-looking/audio/parts/01-title-preface-chapter-01.mp3",
-              "duration": 963
+              "title": "Part 1: Title & Chapter 1",
+              "audio": "books/the-one-who-is-looking/audio/parts/01-title-chapter-01.mp3",
+              "duration": 703
             },
             {
               "id": "part-2",
