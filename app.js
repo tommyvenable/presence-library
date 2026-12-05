@@ -34,9 +34,28 @@
       sec.setAttribute("aria-labelledby", hid);
       sec.appendChild(h);
       if (col.description) sec.appendChild(el("p", null, col.description));
-      var ul = el("ul", "titles");
-      col.items.forEach(function (item) { ul.appendChild(renderItem(col, item)); });
-      sec.appendChild(ul);
+      if (col.pdf && col.pdf.href) {
+        var pdfp = el("p", "book-files");
+        var pdfl = el("a", "dl pdf", col.pdf.label || "Download PDF");
+        pdfl.href = col.pdf.href;
+        pdfl.setAttribute("download", col.pdf.href.split("/").pop());
+        pdfl.setAttribute("aria-label", col.pdf.label || ("Download the print interior of " + col.title));
+        pdfp.appendChild(pdfl);
+        sec.appendChild(pdfp);
+      }
+      function renderList(items) {
+        var ul = el("ul", "titles");
+        items.forEach(function (item) { ul.appendChild(renderItem(col, item)); });
+        sec.appendChild(ul);
+      }
+      if (col.groups && col.groups.length) {
+        col.groups.forEach(function (group) {
+          if (group.title) sec.appendChild(el("h3", "group-title", group.title));
+          renderList(group.items || []);
+        });
+      } else {
+        renderList(col.items || []);
+      }
       root.appendChild(sec);
     });
     $("loading").hidden = true;
