@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The One Who Is Looking · Presence Library</title>
+  <meta name="description" content="A book in three movements about finding the awareness that was already here.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="page-book" data-page="book" data-book-id="the-one-who-is-looking">
+  <a class="skip" href="#book">Skip to the book</a>
+
+  <header class="masthead slim">
+    <p class="brand"><a href="../../">Presence Library</a></p>
+  </header>
+
+  <main id="library" tabindex="-1">
+    <p class="back"><a href="../../">Back to the library</a></p>
+    <noscript>
+      <p class="notice">JavaScript is needed to play tracks here. You can still download the files below.</p>
+      <ul>
+      <li><a href="../../books/the-one-who-is-looking/the-one-who-is-looking-print-interior.pdf">Print interior (PDF, 6x9, 76 pages)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/a-note-before-you-begin.mp3">A Note Before You Begin (MP3)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/parts/01-title-preface-chapter-01.mp3">Part 1: Title, Preface &amp; Chapter 1 (MP3)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/parts/02-chapters-02-03.mp3">Part 2: Chapters 2–3 (MP3)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/parts/03-chapters-04-05.mp3">Part 3: Chapters 4–5 (MP3)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/parts/04-chapters-06-07.mp3">Part 4: Chapters 6–7 (MP3)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/parts/05-chapters-08-09.mp3">Part 5: Chapters 8–9 (MP3)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/parts/06-chapters-10-11.mp3">Part 6: Chapters 10–11 (MP3)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/parts/07-chapters-12-13.mp3">Part 7: Chapters 12–13 (MP3)</a></li>
+      <li><a href="../../books/the-one-who-is-looking/audio/parts/08-chapter-14.mp3">Part 8: Chapter 14 (MP3)</a></li>
+      </ul>
+    </noscript>
+    <p class="notice" id="loading" role="status">Loading the book…</p>
+    <div id="book"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Free to listen and download. No accounts, no tracking, no ads.</p>
+    <p class="fine">Narrations are made with synthetic voices.</p>
+  </footer>
+
+  <section class="player" id="player" aria-label="Audio player" hidden>
+    <div class="player-info">
+      <span class="player-label">Now playing</span>
+      <strong id="player-title" aria-live="polite"></strong>
+    </div>
+    <audio id="audio" preload="none"></audio>
+    <div class="player-controls">
+      <button type="button" id="back" class="icon-btn" aria-label="Back 15 seconds">−15</button>
+      <button type="button" id="toggle" class="icon-btn main" aria-label="Play">▶</button>
+      <button type="button" id="fwd" class="icon-btn" aria-label="Forward 15 seconds">+15</button>
+    </div>
+    <div class="player-seek">
+      <span id="cur" class="time">0:00</span>
+      <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+      <span id="dur" class="time">0:00</span>
+    </div>
+    <label class="speed">Speed
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.85">0.85×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.15">1.15×</option>
+        <option value="1.3">1.3×</option>
+      </select>
+    </label>
+  </section>
+
+  <script src="../../app.js"></script>
+</body>
+</html>

@@ -1,6 +1,28 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  var page = (document.body && document.body.getAttribute("data-page")) || "home";
+  var bookId = document.body && document.body.getAttribute("data-book-id");
+
+  // Book pages live at books/<id>/, two levels below the site root
+  // (whether the site is served at / or at /presence-library/).
+  function rootPrefix() {
+    var path = (location.pathname || "/").replace(/\/index\.html$/, "");
+    if (/\/books\/[^/]+\/?$/.test(path)) return "../../";
+    return "";
+  }
+  function asset(path) {
+    if (!path) return path;
+    if (/^[a-z]+:/i.test(path) || path.charAt(0) === "/") return path;
+    return rootPrefix() + path;
+  }
+  function booksOf(data) {
+    return data.books || data.collections || [];
+  }
+  function homeHref() {
+    return rootPrefix() || "./";
+  }
+
   var audio = $("audio"), player = $("player"), toggle = $("toggle"), seek = $("seek");
   var current = null;           // { item, button, card }
   var seeking = false;
@@ -23,45 +45,102 @@
     return e;
   }
 
-  function render(data) {
-    if (data.title) document.title = data.title + " · The One Who Is Looking";
-    if (data.tagline) $("tagline").textContent = data.tagline;
-    var root = $("collections");
-    data.collections.forEach(function (col) {
-      var sec = el("section", "collection");
-      var hid = "h-" + col.id;
-      var h = el("h2", null, col.title); h.id = hid;
-      sec.setAttribute("aria-labelledby", hid);
-      sec.appendChild(h);
-      if (col.description) sec.appendChild(el("p", null, col.description));
-      if (col.pdf && col.pdf.href) {
-        var pdfp = el("p", "book-files");
-        var pdfl = el("a", "dl pdf", col.pdf.label || "Download PDF");
-        pdfl.href = col.pdf.href;
-        pdfl.setAttribute("download", col.pdf.href.split("/").pop());
-        pdfl.setAttribute("aria-label", col.pdf.label || ("Download the print interior of " + col.title));
-        pdfp.appendChild(pdfl);
-        sec.appendChild(pdfp);
-      }
-      function renderList(items) {
-        var ul = el("ul", "titles");
-        items.forEach(function (item) { ul.appendChild(renderItem(col, item)); });
-        sec.appendChild(ul);
-      }
-      if (col.groups && col.groups.length) {
-        col.groups.forEach(function (group) {
-          if (group.title) sec.appendChild(el("h3", "group-title", group.title));
-          renderList(group.items || []);
-        });
-      } else {
-        renderList(col.items || []);
-      }
-      root.appendChild(sec);
-    });
-    $("loading").hidden = true;
+  function coverEl(book, kind) {
+    var wrap = el("div", "cover" + (book.cover ? "" : " placeholder"));
+    if (book.cover) {
+      var img = document.createElement("img");
+      img.src = asset(book.cover);
+      img.alt = "Cover of " + book.title;
+      wrap.appendChild(img);
+    } else {
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.appendChild(el("span", "cover-title", book.title));
+    }
+    if (kind) wrap.className += " " + kind;
+    return wrap;
   }
 
-  function renderItem(col, item) {
+  function renderHome(data) {
+    if (data.title) document.title = data.title;
+    if (data.tagline && $("tagline")) $("tagline").textContent = data.tagline;
+    var root = $("books");
+    var ul = el("ul", "book-grid");
+    booksOf(data).forEach(function (book) {
+      var li = el("li");
+      var a = el("a", "book-card");
+      a.href = "books/" + encodeURIComponent(book.id) + "/";
+      a.appendChild(coverEl(book, "card-cover"));
+      var body = el("div", "card-body");
+      body.appendChild(el("h2", null, book.title));
+      if (book.description) body.appendChild(el("p", "summary", book.description));
+      a.appendChild(body);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    root.appendChild(ul);
+    if ($("loading")) $("loading").hidden = true;
+  }
+
+  function renderNotFound() {
+    document.title = "Not found · Presence Library";
+    var root = $("book") || $("books");
+    var sec = el("section", "not-found");
+    sec.appendChild(el("h1", null, "This book isn’t in the library"));
+    sec.appendChild(el("p", null, "The page you opened doesn’t match a book we have."));
+    var p = el("p");
+    var a = el("a", null, "Back to the library");
+    a.href = homeHref();
+    p.appendChild(a);
+    sec.appendChild(p);
+    root.appendChild(sec);
+    if ($("loading")) $("loading").hidden = true;
+  }
+
+  function renderBook(book) {
+    document.title = book.title + " · Presence Library";
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc && book.description) desc.setAttribute("content", book.description);
+    var root = $("book");
+    var art = el("article", "book");
+    art.setAttribute("aria-labelledby", "book-title");
+
+    var hero = el("header", "book-hero");
+    hero.appendChild(coverEl(book, "page-cover"));
+    var info = el("div", "book-info");
+    var h = el("h1", null, book.title);
+    h.id = "book-title";
+    info.appendChild(h);
+    if (book.description) info.appendChild(el("p", "lede", book.description));
+    if (book.pdf && book.pdf.href) {
+      var pdfp = el("p", "book-files");
+      var pdfl = el("a", "dl pdf", book.pdf.label || "Download PDF");
+      pdfl.href = asset(book.pdf.href);
+      pdfl.setAttribute("download", book.pdf.href.split("/").pop());
+      pdfl.setAttribute("aria-label", book.pdf.label || ("Download the print interior of " + book.title));
+      pdfp.appendChild(pdfl);
+      info.appendChild(pdfp);
+    }
+    hero.appendChild(info);
+    art.appendChild(hero);
+
+    function renderList(items) {
+      var ul = el("ul", "titles");
+      items.forEach(function (item) { ul.appendChild(renderItem(book, item)); });
+      art.appendChild(ul);
+    }
+    if (book.groups && book.groups.length) {
+      book.groups.forEach(function (group) {
+        if (group.title) art.appendChild(el("h2", "group-title", group.title));
+        renderList(group.items || []);
+      });
+    } else {
+      renderList(book.items || []);
+    }
+    root.appendChild(art);
+    if ($("loading")) $("loading").hidden = true;
+  }
+
+  function renderItem(book, item) {
     var li = el("li");
     var card = el("div", "title-card");
     var btn = el("button", "play");
@@ -81,7 +160,7 @@
         meta.appendChild(d);
       }
       var a = el("a", "dl", "Download MP3");
-      a.href = item.audio;
+      a.href = asset(item.audio);
       a.setAttribute("download", item.audio.split("/").pop());
       a.setAttribute("aria-label", "Download " + item.title + " as MP3");
       meta.appendChild(a);
@@ -99,6 +178,7 @@
   }
 
   function setIcons() {
+    if (!toggle || !audio) return;
     var playing = !audio.paused && !audio.ended;
     toggle.textContent = playing ? "❚❚" : "▶";
     toggle.setAttribute("aria-label", playing ? "Pause" : "Play");
@@ -109,6 +189,7 @@
   }
 
   function choose(item, btn, card) {
+    if (!audio || !player) return;
     if (current && current.item === item) { playPause(); return; }
     if (current) {
       current.card.classList.remove("playing");
@@ -117,59 +198,72 @@
     }
     current = { item: item, button: btn, card: card };
     card.classList.add("playing");
-    audio.src = item.audio;
-    audio.playbackRate = parseFloat($("speed").value);
+    audio.src = asset(item.audio);
+    if ($("speed")) audio.playbackRate = parseFloat($("speed").value);
     $("player-title").textContent = item.title;
     player.hidden = false;
-    seek.value = 0; $("cur").textContent = "0:00";
-    $("dur").textContent = item.duration ? fmt(item.duration) : "";
+    if (seek) seek.value = 0;
+    if ($("cur")) $("cur").textContent = "0:00";
+    if ($("dur")) $("dur").textContent = item.duration ? fmt(item.duration) : "";
     audio.play().catch(function () { setIcons(); });
   }
   function playPause() {
-    if (!current) return;
+    if (!current || !audio) return;
     if (audio.paused) audio.play().catch(function () {}); else audio.pause();
   }
 
-  toggle.addEventListener("click", playPause);
-  $("back").addEventListener("click", function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
-  $("fwd").addEventListener("click", function () { audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 15); });
-  $("speed").addEventListener("change", function () { audio.playbackRate = parseFloat(this.value); });
+  function bindPlayer() {
+    if (!audio || !player) return;
+    toggle.addEventListener("click", playPause);
+    $("back").addEventListener("click", function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+    $("fwd").addEventListener("click", function () { audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 15); });
+    $("speed").addEventListener("change", function () { audio.playbackRate = parseFloat(this.value); });
 
-  audio.addEventListener("play", setIcons);
-  audio.addEventListener("pause", setIcons);
-  audio.addEventListener("ended", setIcons);
-  audio.addEventListener("loadedmetadata", function () { $("dur").textContent = fmt(audio.duration); });
-  audio.addEventListener("timeupdate", function () {
-    $("cur").textContent = fmt(audio.currentTime);
-    if (!seeking && audio.duration) {
-      seek.value = (audio.currentTime / audio.duration) * 100;
-      seek.setAttribute("aria-valuetext", fmt(audio.currentTime) + " of " + fmt(audio.duration));
-    }
-  });
-  audio.addEventListener("error", function () {
-    if (current) $("player-title").textContent = current.item.title + " (could not load audio)";
-  });
-  seek.addEventListener("input", function () {
-    seeking = true;
-    if (audio.duration) $("cur").textContent = fmt(audio.duration * seek.value / 100);
-  });
-  seek.addEventListener("change", function () {
-    if (audio.duration) audio.currentTime = audio.duration * seek.value / 100;
-    seeking = false;
-  });
+    audio.addEventListener("play", setIcons);
+    audio.addEventListener("pause", setIcons);
+    audio.addEventListener("ended", setIcons);
+    audio.addEventListener("loadedmetadata", function () { $("dur").textContent = fmt(audio.duration); });
+    audio.addEventListener("timeupdate", function () {
+      $("cur").textContent = fmt(audio.currentTime);
+      if (!seeking && audio.duration) {
+        seek.value = (audio.currentTime / audio.duration) * 100;
+        seek.setAttribute("aria-valuetext", fmt(audio.currentTime) + " of " + fmt(audio.duration));
+      }
+    });
+    audio.addEventListener("error", function () {
+      if (current) $("player-title").textContent = current.item.title + " (could not load audio)";
+    });
+    seek.addEventListener("input", function () {
+      seeking = true;
+      if (audio.duration) $("cur").textContent = fmt(audio.duration * seek.value / 100);
+    });
+    seek.addEventListener("change", function () {
+      if (audio.duration) audio.currentTime = audio.duration * seek.value / 100;
+      seeking = false;
+    });
 
-  // Space toggles play/pause unless a control or field has focus.
-  document.addEventListener("keydown", function (e) {
-    if (e.code !== "Space" || !current) return;
-    var t = e.target.tagName;
-    if (t === "BUTTON" || t === "A" || t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
-    e.preventDefault(); playPause();
-  });
+    document.addEventListener("keydown", function (e) {
+      if (e.code !== "Space" || !current) return;
+      var t = e.target.tagName;
+      if (t === "BUTTON" || t === "A" || t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+      e.preventDefault(); playPause();
+    });
+  }
 
-  fetch("catalog.json", { cache: "no-cache" })
+  bindPlayer();
+
+  fetch(asset("catalog.json"), { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
+    .then(function (data) {
+      if (page === "book" || bookId) {
+        var book = booksOf(data).filter(function (b) { return b.id === bookId; })[0];
+        if (!book) renderNotFound();
+        else renderBook(book);
+      } else {
+        renderHome(data);
+      }
+    })
     .catch(function () {
-      $("loading").textContent = "The library list could not be loaded. Please refresh the page.";
+      if ($("loading")) $("loading").textContent = "The library list could not be loaded. Please refresh the page.";
     });
 })();

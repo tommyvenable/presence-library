@@ -1,7 +1,7 @@
 {
   "title": "Presence Library",
-  "tagline": "The One Who Is Looking — free to listen to and keep.",
-  "collections": [
+  "tagline": "Spoken books, free to listen to and keep.",
+  "books": [
     {
       "id": "the-one-who-is-looking",
       "title": "The One Who Is Looking",

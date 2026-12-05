@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not found · Presence Library</title>
+  <meta name="description" content="That page isn’t in the Presence Library.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root { --bg:#f7f1e6; --ink:#3a3027; --muted:#6e6254; --accent:#8a5a36; --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#1f1a16; --ink:#eee3d1; --muted:#b3a48f; --accent:#d9a46b; }
+    }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--serif); line-height:1.6; text-align:center; padding:4rem 1.25rem; }
+    h1 { font-weight:400; font-size:1.8rem; }
+    p { color:var(--muted); }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <h1>This page isn’t in the library</h1>
+  <p>The address you opened doesn’t match a book we have.</p>
+  <p><a id="home" href="./">Back to the library</a></p>
+  <script>
+    (function () {
+      var path = location.pathname || "/";
+      var home = path;
+      if (path.indexOf("/books/") !== -1) home = path.replace(/\/books\/.*$/, "/");
+      else home = path.replace(/\/[^/]*\/?$/, "/");
+      if (!home) home = "/";
+      document.getElementById("home").setAttribute("href", home);
+    })();
+  </script>
+</body>
+</html>
