@@ -73,6 +73,34 @@
           ]
         }
       ]
+    },
+    {
+      "id": "three-contemplations",
+      "title": "Three Contemplations",
+      "description": "Three short pieces for listening slowly. Each one points back to the open awareness that was never lost.",
+      "items": [
+        {
+          "id": "before-the-story",
+          "title": "Before the Story",
+          "summary": "Something was already here before the word \"I.\" It still is.",
+          "audio": "books/three-contemplations/audio/01-before-the-story.mp3",
+          "duration": 99
+        },
+        {
+          "id": "the-invitation",
+          "title": "The Invitation",
+          "summary": "How a someone took shape, and a small practice of stepping back out, many times a day.",
+          "audio": "books/three-contemplations/audio/02-the-invitation.mp3",
+          "duration": 135
+        },
+        {
+          "id": "what-was-never-lost",
+          "title": "What Was Never Lost",
+          "summary": "Don't add anything, and don't wander off. The sky was never touched by the weather.",
+          "audio": "books/three-contemplations/audio/03-what-was-never-lost.mp3",
+          "duration": 145
+        }
+      ]
     }
   ]
 }
